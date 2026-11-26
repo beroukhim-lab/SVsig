@@ -256,18 +256,29 @@ Only canonical chromosomes 1-22, X (23), and Y (24) are kept; other entries are 
 
 ### Default Sources
 
-The repository currently ships default reference files for hg19 only (`data/tracks/hg_19/`). For hg38, set `genome_build = 'hg_38'` and either place files in `data/tracks/hg_38/` using the default filenames in `bin/resolve_track_paths.m`, or pass them via the override options below.
-
-*TODO: Haruna needs to fill this out with sources and citations!* 
+Default reference files are provided for both builds (`data/tracks/hg_19/` and `data/tracks/hg_38/`). Set `genome_build` to `hg_19` or `hg_38` to select them; the default filenames per build are listed below and defined in `bin/resolve_track_paths.m`. You can also pass your own files via the override options below.
 
 | Input File | hg19 (GRCh37) | hg38 (GRCh38) |
 |---|---|---|
-| Chromosome sizes (`chrom_sizes_file`) | **File:** `data/tracks/hg_19/hg19.chrom.sizes`<br>**Source/Citation:** _[ADD LINK/CITATION]_ | **File:** `data/tracks/hg_38/[ADD_FILENAME]`<br>**Source/Citation:** _[ADD LINK/CITATION]_ |
-| Reference genome (`ref_genes_file`) | **File:** `data/tracks/hg_19/hg19.ncbiRefSeq.colnames.txt`<br>**Source/Citation:** _[ADD LINK/CITATION]_ | **File:** `data/tracks/hg_38/[ADD_FILENAME]`<br>**Source/Citation:** _[ADD LINK/CITATION]_ |
-| Cancer genes (`cancer_genes_file`) | **File:** `data/tracks/hg_19/Cosmic_CancerGeneCensus_v104_GRCh37.tsv`<br>**Source/Citation:** _[ADD LINK/CITATION]_ | **File:** `data/tracks/hg_38/[ADD_FILENAME]`<br>**Source/Citation:** _[ADD LINK/CITATION]_ |
-| Curated fusions (`curated_fusions_file`) | **File:** `data/tracks/hg_19/CuratedFusionGene.colnames.txt`<br>**Source/Citation:** _[ADD LINK/CITATION]_ | **File:** `data/tracks/hg_38/[ADD_FILENAME]`<br>**Source/Citation:** _[ADD LINK/CITATION]_ |
-| Blacklist regions (`blacklist_file`) | **File:** `data/tracks/hg_19/mask_track.bed`<br>**Source/Citation:** _[ADD LINK/CITATION]_ | **File:** `data/tracks/hg_38/[ADD_FILENAME]`<br>**Source/Citation:** _[ADD LINK/CITATION]_ |
-| L1 elements (`l1_elements_file`) | **File:** `data/tracks/hg_19/l1_track.bed`<br>**Source/Citation:** _[ADD LINK/CITATION]_ | **File:** `data/tracks/hg_38/[ADD_FILENAME]`<br>**Source/Citation:** _[ADD LINK/CITATION]_ |
+| Chromosome sizes (`chrom_sizes_file`) | **File:** `data/tracks/hg_19/hg19.chrom.sizes`<br>**Source:** UCSC Genome Browser downloads ([hg19.chrom.sizes](https://hgdownload.soe.ucsc.edu/goldenPath/hg19/bigZips/hg19.chrom.sizes))<br>**Citation:** [1] | **File:** `data/tracks/hg_38/hg38.chrom.sizes`<br>**Source:** UCSC Genome Browser downloads ([hg38.chrom.sizes](https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.chrom.sizes))<br>**Citation:** [1] |
+| Reference genes (`ref_genes_file`) | **File:** `data/tracks/hg_19/hg19.ncbiRefSeq.colnames.txt`<br>**Source:** UCSC Genome Browser downloads, NCBI RefSeq (`ncbiRefSeq`) gene table for hg19<br>**Citation:** [1], [2] | **File:** `data/tracks/hg_38/hg38.ncbiRefSeq.colnames.txt`<br>**Source:** UCSC Genome Browser downloads, NCBI RefSeq (`hg38.ncbiRefSeq.gtf`, release 2022-10-28), converted to the same genePred-style table as the hg19 file (curated `NM_`/`NR_`/`YP_` transcripts only)<br>**Citation:** [1], [2] |
+| Cancer genes (`cancer_genes_file`) | **File:** `data/tracks/hg_19/Cosmic_CancerGeneCensus_v104_GRCh37.tsv`<br>**Source:** COSMIC Cancer Gene Census v104, GRCh37 ([cancer.sanger.ac.uk/census](https://cancer.sanger.ac.uk/census))<br>**Citation:** [3] | **File:** `data/tracks/hg_38/Cosmic_CancerGeneCensus_v104_GRCh38.tsv`<br>**Source:** COSMIC Cancer Gene Census v104, GRCh38 ([cancer.sanger.ac.uk/census](https://cancer.sanger.ac.uk/census))<br>**Citation:** [3] |
+| Curated fusions (`curated_fusions_file`) | **File:** `data/tracks/hg_19/CuratedFusionGene.colnames.txt`<br>**Source/Citation:** _[ADD LINK/CITATION]_ | **File:** `data/tracks/hg_38/CuratedFusionGene.colnames.txt`<br>**Source/Citation:** _[ADD LINK/CITATION]_ |
+| Blacklist regions (`blacklist_file`) | **File:** `data/tracks/hg_19/mask_track.bed`<br>**Source:** UCSC Genome Browser Gap track (`gap` table, hg19)<br>**Citation:** [1] | **File:** `data/tracks/hg_38/mask_track.bed`<br>**Source:** UCSC Genome Browser Gap track (`gap` table, hg38) combined with the UCSC Centromeres track (`centromeres` table, hg38)<br>**Citation:** [1] |
+| L1 elements (`l1_elements_file`) | **File:** `data/tracks/hg_19/l1_track.bed`<br>**Source:** Retrotransposition-competent ("hot") L1 loci from Brouha et al., 2003 and Tubio et al., 2014<br>**Citation:** [4], [5] | **File:** `data/tracks/hg_38/l1_track.bed`<br>**Source:** L1Base 2 full-length intact human L1 set (`hsflil1_8438`; [l1base.charite.de](http://l1base.charite.de/))<br>**Citation:** [6] |
+
+The mask and L1 BED files are reduced to three columns (chromosome, start, end) with numeric chromosome names (`23` = X, `24` = Y). The hg38 mask track is the union of all gap and centromere intervals on chromosomes 1-22, X and Y.
+
+*TODO: the source of the curated fusions file is still to be documented.*
+
+**References**
+
+1. Nassar LR, et al. The UCSC Genome Browser database: 2023 update. *Nucleic Acids Res.* 2023;51(D1):D1188-D1195.
+2. O'Leary NA, et al. Reference sequence (RefSeq) database at NCBI: current status, taxonomic expansion, and functional annotation. *Nucleic Acids Res.* 2016;44(D1):D733-D745.
+3. Sondka Z, et al. The COSMIC Cancer Gene Census: describing genetic dysfunction across all human cancers. *Nat Rev Cancer.* 2018;18(11):696-705.
+4. Brouha B, et al. Hot L1s account for the bulk of retrotransposition in the human population. *Proc Natl Acad Sci USA.* 2003;100(9):5280-5285.
+5. Tubio JMC, et al. Extensive transduction of nonrepetitive DNA mediated by L1 retrotransposition in cancer genomes. *Science.* 2014;345(6196):1251343.
+6. Penzkofer T, et al. L1Base 2: more retrotransposition-active LINE-1s, more mammalian genomes. *Nucleic Acids Res.* 2017;45(D1):D68-D73.
 
 ### Overriding Track Files
 
