@@ -41,10 +41,19 @@ inter_annot= (sum(sum(mat(annot_tiles(:,:,4)))))/(sum(sum(mat)));
 
 %disp(['new short, long, inter ratios = ' num2str(new_short) ' , ' num2str(new_long) ' , ' num2str(new_inter)]);
 
-normalized_mat(annot_tiles(:,:,1)) = (diag_short_ratio/diag_short_annot)*mat(annot_tiles(:,:,1));
-normalized_mat(annot_tiles(:,:,2)) = (short_ratio/short_annot)*mat(annot_tiles(:,:,2));
-normalized_mat(annot_tiles(:,:,3)) = (long_ratio/long_annot)*mat(annot_tiles(:,:,3));
-normalized_mat(annot_tiles(:,:,4)) = (inter_ratio/inter_annot)*mat(annot_tiles(:,:,4));
+% Categories with zero target ratio keep zero mass (avoids 0/0 = NaN when the model also has zero mass there)
+if diag_short_ratio > 0
+    normalized_mat(annot_tiles(:,:,1)) = (diag_short_ratio/diag_short_annot)*mat(annot_tiles(:,:,1));
+end
+if short_ratio > 0
+    normalized_mat(annot_tiles(:,:,2)) = (short_ratio/short_annot)*mat(annot_tiles(:,:,2));
+end
+if long_ratio > 0
+    normalized_mat(annot_tiles(:,:,3)) = (long_ratio/long_annot)*mat(annot_tiles(:,:,3));
+end
+if inter_ratio > 0
+    normalized_mat(annot_tiles(:,:,4)) = (inter_ratio/inter_annot)*mat(annot_tiles(:,:,4));
+end
 
 new_diag_short = (sum(sum(normalized_mat(annot_tiles(:,:,1)))))/(sum(sum(normalized_mat)));
 new_short = (sum(sum(normalized_mat(annot_tiles(:,:,2)))))/(sum(sum(normalized_mat)));
